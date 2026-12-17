@@ -66,6 +66,15 @@ footer a{color:var(--gold-d)}
 .mock{background:#fff3cd;color:#6b5300;font-size:12px;text-align:center;padding:6px}
 @keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
 .ball.on{animation:pop .5s ease both;transform-box:fill-box;transform-origin:center}
+.note{font-size:12.5px;color:var(--ink2)}
+.partners{list-style:none;margin:4px 0 18px}
+.partner{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--plaster)}
+.plogo{flex:none;width:96px;height:64px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--plaster);border-radius:4px;padding:8px}
+.plogo img{max-width:100%;max-height:100%;object-fit:contain}
+.pname{font:600 17px/1.1 "Cormorant Garamond",serif;color:var(--gold-d);text-align:center}
+.ptxt b{display:block;font-size:15px}
+.ptxt span{display:block;font-size:13px;color:var(--ink2);margin-top:2px}
+.ptxt em{display:block;font-style:normal;font-size:13.5px;font-weight:600;color:var(--gold-d);margin-top:4px}
 </style>
 </head>
 <body>
@@ -98,7 +107,7 @@ footer a{color:var(--gold-d)}
   <div class="result" id="res">
     <div class="big" id="bigline"><span id="have">0</span> <small>из 12 печатей</small></div>
     <div class="hint" id="hint"></div>
-    <a class="btn main" href="https://n1954574.yclients.com/company/1721762/record-type?o=" target="_blank">Записаться</a>
+    <a class="btn main" href="https://n1954574.yclients.ru/company/1721762/record-type?o=" target="_blank">Записаться</a>
     <button class="btn ghost" id="again" type="button">Проверить другой номер</button>
   </div>
   <div class="stamp-upd"><span class="dot"></span><span><span id="upd">Печати обновляются дважды в день — в 11:00 и 21:00.</span> Сегодняшний визит появится при следующем обновлении. Если здесь меньше, чем на бумажной карточке, считается карточка.</span></div>
@@ -110,7 +119,7 @@ footer a{color:var(--gold-d)}
     <tr><td>Посещение массажа или СПА-программы</td><td>2</td></tr>
     <tr><td>Покупка массажного абонемента на 4 сеанса</td><td>4</td></tr>
     <tr><td>Покупка массажного абонемента на 8 сеансов</td><td>8</td></tr>
-    <tr><td>Покупка подарочного сертификата (за каждые 2 000 ₽ номинала)</td><td>1</td></tr>
+    <tr><td>Покупка подарочного сертификата<br><span class="note">за каждые 2&nbsp;000&nbsp;₽ номинала</span></td><td>1</td></tr>
     <tr><td>Первый визит друга по вашей рекомендации</td><td>3</td></tr>
     <tr><td>Покупка абонемента в солярий «Комфорт» / «Регулярный уход»</td><td>2 / 3</td></tr>
     <tr><td>Посещение солярия (за каждый третий загар)</td><td>1</td></tr>
@@ -122,13 +131,16 @@ footer a{color:var(--gold-d)}
 <section class="card">
   <h2>Призы</h2>
   <div class="sub">От партнёров</div>
-  <ul class="pr">
-    <li>Сертификаты в рестораны Мурино</li>
-    <li>Сертификат в студию растяжки</li>
-    <li>Подарочный бокс с диффузором для дома</li>
-    <li>Сертификат на груминг</li>
-    <li>Полёт в аэротрубе</li>
-    <li>Аренда падел-корта</li>
+  <p class="small" style="margin-top:0">Любимые места Мурино и окрестностей, которые дарят подарки участникам марафона.</p>
+  <ul class="partners">
+    <li class="partner"><div class="plogo"><span class="pname">Вах на углях</span></div><div class="ptxt"><b>Вах на углях</b><span>Кавказская кухня и шашлык на углях.</span><em>Сертификат на 3&nbsp;000&nbsp;₽</em></div></li>
+    <li class="partner"><div class="plogo"><img src="logos/1715.png" alt="Рестобар 1715"></div><div class="ptxt"><b>Рестобар 1715</b><span>Бар-лофт в Мурино: крафт, бургеры и рёбра.</span><em>Сертификат на 3&nbsp;000&nbsp;₽</em></div></li>
+    <li class="partner"><div class="plogo"><span class="pname">Голодное сердце</span></div><div class="ptxt"><b>Голодное сердце</b><span>Кафе в Мурино.</span><em>Сертификат на 3&nbsp;000&nbsp;₽</em></div></li>
+    <li class="partner"><div class="plogo"><img src="logos/youstretch.png" alt="You Stretch"></div><div class="ptxt"><b>You Stretch</b><span>Студия растяжки, балета и мягкого фитнеса. Небольшие группы и спокойная атмосфера.</span><em>Сертификат на 3&nbsp;000&nbsp;₽</em></div></li>
+    <li class="partner"><div class="plogo"><img src="logos/parfum-du-soleil.png" alt="Parfum Du Soleil"></div><div class="ptxt"><b>Parfum Du Soleil</b><span>Магазин парфюмерии.</span><em>Подарочный бокс с диффузором для дома</em></div></li>
+    <li class="partner"><div class="plogo"><span class="pname">Хвостатый</span></div><div class="ptxt"><b>Хвостатый</b><span>Груминг-салон для питомцев.</span><em>Сертификат на груминг 3&nbsp;000&nbsp;₽</em></div></li>
+    <li class="partner"><div class="plogo"><img src="logos/flystation.png" alt="FlyStation"></div><div class="ptxt"><b>FlyStation</b><span>Аэротруба на Токсовском шоссе, недалеко от Девяткино. Свободное падение без парашюта, летать можно с 4 лет.</span><em>Полёт 2 минуты</em></div></li>
+    <li class="partner"><div class="plogo"><img src="logos/padelgrad.png" alt="Padelgrad"></div><div class="ptxt"><b>Padelgrad</b><span>Падел-клуб: игра в падел-теннис на кортах.</span><em>Аренда корта на 1 час</em></div></li>
   </ul>
   <div class="sub">От sênse</div>
   <ul class="pr">
@@ -139,7 +151,7 @@ footer a{color:var(--gold-d)}
     <li>СПА-программа для лица «Сияние»</li>
     <li>Лифтинг-массаж лица</li>
     <li>Массаж по зонам — 2 приза</li>
-    <li>Подарочный сертификат на 3 000 ₽ — 2 приза</li>
+    <li>Подарочный сертификат на 3&nbsp;000&nbsp;₽ — 2 приза</li>
     <li>Абонемент в солярий «Комфорт», 10 загаров</li>
   </ul>
 </section>
