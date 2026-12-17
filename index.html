@@ -71,6 +71,7 @@ footer a{color:var(--gold-d)}
 .partner{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--plaster)}
 .plogo{flex:none;width:96px;height:64px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--plaster);border-radius:4px;padding:8px}
 .plogo img{max-width:100%;max-height:100%;object-fit:contain}
+.fmt{margin:6px 0 14px;font-size:13px;color:var(--text-2,#615244)}
 .pname{font:600 17px/1.1 "Cormorant Garamond",serif;color:var(--gold-d);text-align:center}
 .ptxt b{display:block;font-size:15px}
 .ptxt span{display:block;font-size:13px;color:var(--ink2);margin-top:2px}
@@ -98,10 +99,9 @@ footer a{color:var(--gold-d)}
 <section class="card" id="check">
   <h2>Мои печати</h2>
   <form id="f">
-    <label for="n">Имя</label>
-    <input id="n" autocomplete="given-name" placeholder="Как в записи" required>
-    <label for="p">Телефон</label>
-    <input id="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required>
+    <label for="p">Номер телефона, на который вы записываетесь</label>
+    <input id="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 911 123-45-67" maxlength="16" required>
+    <p class="fmt">Например: +7 911 123-45-67</p>
     <button class="btn main" type="submit">Показать мои печати</button>
   </form>
   <div class="result" id="res">
@@ -202,24 +202,24 @@ fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{DATA=d;
   document.getElementById('cards').textContent=d.cards||0;
   if(d.updated){const t=new Date(d.updated);document.getElementById('upd').textContent='Обновлено '+t.getDate()+' '+MONTHS[t.getMonth()]+' в '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0')+'.';}
 }).catch(()=>{});
-// ключ: телефон (10 цифр) + имя, медленный хеш — по файлу нельзя перебрать номера
+// ключ: телефон (10 цифр), медленный хеш — в файле нет ни номеров, ни имён
 function normPhone(v){let d=v.replace(/\D/g,'');if(d.length==11&&(d[0]=='7'||d[0]=='8'))d=d.slice(1);return d}
 function normName(v){return v.trim().toLowerCase().replace(/ё/g,'е').split(/\s+/)[0]||''}
-async function keyOf(phone,name){const enc=new TextEncoder();
-  const k=await crypto.subtle.importKey('raw',enc.encode(phone+'|'+name),'PBKDF2',false,['deriveBits']);
+async function keyOf(phone){const enc=new TextEncoder();
+  const k=await crypto.subtle.importKey('raw',enc.encode(phone),'PBKDF2',false,['deriveBits']);
   const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('sense-marafon-2026'),iterations:150000},k,256);
   return [...new Uint8Array(bits)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const hint=document.getElementById('hint'),have=document.getElementById('have');
 function show(html,stamps,showBig){hint.innerHTML=html;document.getElementById('bigline').style.display=showBig?'':'none';have.textContent=stamps;
   document.getElementById('f').style.display='none';document.getElementById('res').classList.add('show');light(stamps);g.scrollIntoView({behavior:'smooth',block:'center'})}
 document.getElementById('f').onsubmit=async e=>{e.preventDefault();
-  const phone=normPhone(document.getElementById('p').value),name=normName(document.getElementById('n').value);
-  if(phone.length!=10||!name){alert('Проверьте имя и номер телефона');return}
+  const phone=normPhone(document.getElementById('p').value);
+  if(phone.length!=10){alert('Введите номер полностью, например: +7 911 123-45-67');return}
   const btn=e.target.querySelector('button');btn.textContent='Ищем ваши печати…';btn.disabled=true;
   if(!DATA){try{DATA=await (await fetch('data.json?'+Date.now())).json()}catch(_){DATA={people:{}}}}
-  const rec=(DATA.people||{})[await keyOf(phone,name)];btn.textContent='Показать мои печати';btn.disabled=false;
+  const rec=(DATA.people||{})[await keyOf(phone)];btn.textContent='Показать мои печати';btn.disabled=false;
   if(!DATA.started){show('Марафон начинается <b>21 декабря</b>. Первые печати появятся здесь после первого визита.',0,false);return}
-  if(!rec){show('По этим данным печатей пока нет. Проверьте, что имя написано так же, как в записи, и номер тот же. Если вы были у нас сегодня — печати появятся после ближайшего обновления.',0,false);return}
+  if(!rec){show('По этому номеру печатей пока нет. Проверьте, что это тот же номер, на который вы записываетесь. Если вы были у нас сегодня — печати появятся после ближайшего обновления.',0,false);return}
   const s=rec.s||0,c=rec.c||0,rem=12-s;let t='';
   if(c>0)t+='Полных карточек в розыгрыше: <b>'+c+'</b> — это '+c+' '+plural(c,'шанс','шанса','шансов')+' на приз. ';
   if(s==0&&c>0)t+='Начинайте новую карточку!';
@@ -229,6 +229,12 @@ document.getElementById('f').onsubmit=async e=>{e.preventDefault();
   show(t,s,true)};
 document.getElementById('again').onclick=()=>{document.getElementById('res').classList.remove('show');document.getElementById('f').style.display='';light(0)};
 document.getElementById('share').onclick=()=>{const u=location.href.split('?')[0];const t='Зимний марафон в sênse: собираешь печати за массаж и выигрываешь призы. Приходи по моей рекомендации — нам обеим печати!';if(navigator.share)navigator.share({text:t,url:u});else location.href='https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent(t)};
+
+// маска: +7 911 123-45-67
+const pf=document.getElementById('p');
+pf.addEventListener('input',()=>{let d=pf.value.replace(/\D/g,'');if(d[0]=='8'||d[0]=='7')d=d.slice(1);d=d.slice(0,10);
+  let v='+7';if(d.length)v+=' '+d.slice(0,3);if(d.length>3)v+=' '+d.slice(3,6);if(d.length>6)v+='-'+d.slice(6,8);if(d.length>8)v+='-'+d.slice(8,10);pf.value=v});
+pf.addEventListener('focus',()=>{if(!pf.value)pf.value='+7 '});
 </script>
 </body>
 </html>
