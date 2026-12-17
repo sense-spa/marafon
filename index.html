@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Зимний марафон sênse — мои печати</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--lime:#F3EEE6;--plaster:#E9E1D5;--linen:#DDD2C1;--sand:#DFC29A;--gold:#B38348;--gold-d:#74552F;--ink:#2B2119;--ink2:#615244;--line:#CDBFAB;--choc:#4A3628}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--plaster);color:var(--ink);font:400 16px/1.5 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.page{max-width:480px;margin:0 auto;background:var(--lime);min-height:100vh}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+/* шапка-арка */
+.hero{position:relative;padding:28px 22px 8px;text-align:center}
+.arch{position:absolute;top:14px;left:12px;right:12px;bottom:0;border:1px solid var(--sand);border-bottom:none;border-radius:220px 220px 0 0;pointer-events:none}
+.logo{display:flex;align-items:center;justify-content:center;gap:8px;margin:26px 0 14px}
+.logo img{width:74px;height:auto}
+.logo span{font:600 30px/1 "Cormorant Garamond",serif;color:var(--gold)}
+h1{font:500 44px/1.05 "Cormorant Garamond",serif;color:var(--gold)}
+.dates{font:italic 500 22px/1.3 "Cormorant Garamond",serif;color:var(--ink);margin-top:6px}
+.lead{font-size:15px;color:var(--ink2);margin:10px auto 0;max-width:300px}
+.deco{position:absolute;top:10px;font-size:0}
+/* гирлянда */
+.garland{width:100%;max-width:400px;margin:18px auto 0;display:block}
+.ball circle.b{fill:#FBF8F3;stroke:var(--gold);stroke-width:2}
+.ball.on circle.b{fill:var(--gold);transition:fill .5s}
+.ball .st{opacity:0;transition:opacity .5s}
+.ball.on .st{opacity:1}
+/* блоки */
+.card{margin:16px 16px;background:#FBF8F3;border:1px solid var(--line);border-radius:4px;padding:20px 18px}
+.card h2{font:600 26px/1.15 "Cormorant Garamond",serif;color:var(--gold-d);margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--ink2);margin:10px 0 4px}
+input{width:100%;font:500 17px Manrope,sans-serif;color:var(--ink);background:var(--lime);border:1px solid var(--line);border-radius:4px;padding:12px 14px;outline:none}
+input:focus{border-color:var(--gold)}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;font:600 16px Manrope,sans-serif;border-radius:999px;padding:14px;margin-top:14px;cursor:pointer;border:1px solid var(--gold)}
+.btn.main{background:var(--choc);color:var(--lime);border-color:var(--choc)}
+.btn.ghost{background:transparent;color:var(--gold-d)}
+.small{font-size:12.5px;color:var(--ink2);margin-top:10px}
+.result{display:none}
+.result.show{display:block}
+.big{font:600 48px/1 "Cormorant Garamond",serif;color:var(--gold)}
+.big small{font-size:22px;color:var(--ink2);font-weight:500}
+.hint{background:var(--plaster);border-radius:4px;padding:12px 14px;margin-top:12px;font-size:14.5px}
+.hint b{color:var(--gold-d)}
+.stamp-upd{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--ink2);margin-top:12px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--sand);flex:none}
+.counter{display:flex;justify-content:space-around;text-align:center;margin:4px 16px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.counter div span{display:block;font:600 34px/1 "Cormorant Garamond",serif;color:var(--gold)}
+.counter div{font-size:12.5px;color:var(--ink2)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+td{padding:9px 0;border-bottom:1px solid var(--plaster);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap;font-weight:600;color:var(--gold-d);padding-left:10px}
+.badge{display:inline-block;font-size:11px;font-weight:600;color:var(--lime);background:var(--gold);border-radius:999px;padding:2px 8px;margin-left:4px;vertical-align:1px}
+.x2{margin-top:12px;border:1px dashed var(--gold);border-radius:4px;padding:12px 14px;font-size:14px}
+.x2 b{color:var(--gold-d)}
+ul.pr{list-style:none}
+ul.pr li{padding:7px 0 7px 26px;position:relative;font-size:14.5px;border-bottom:1px solid var(--plaster)}
+ul.pr li:before{content:"✿";position:absolute;left:2px;top:6px;color:var(--gold)}
+.sub{font:600 13px Manrope;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:14px 0 4px}
+ol.rules{padding-left:20px;font-size:14.5px}
+ol.rules li{margin:6px 0}
+footer{text-align:center;padding:24px 16px 36px;font-size:13px;color:var(--ink2)}
+footer a{color:var(--gold-d)}
+.mock{background:#fff3cd;color:#6b5300;font-size:12px;text-align:center;padding:6px}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.ball.on{animation:pop .5s ease both;transform-box:fill-box;transform-origin:center}
+</style>
+</head>
+<body>
+<div class="page">
+
+<section class="hero">
+  <div class="arch"></div>
+  <div class="logo"><img src="flower.png" alt="sênse"></div>
+  <h1>Зимний марафон</h1>
+  <div class="dates">21 декабря — 25 января</div>
+  <p class="lead">Собирайте печати за визиты и покупки в студии. 12 печатей — участие в розыгрыше 26 января.</p>
+  <svg class="garland" id="garland" viewBox="0 0 400 190" aria-label="Ваши печати"></svg>
+</section>
+
+<div class="counter">
+  <div><span id="cards">0</span>карточек собрано</div>
+  <div><span>20</span>призов в розыгрыше</div>
+  <div><span id="days">38</span>дней до розыгрыша</div>
+</div>
+
+<section class="card" id="check">
+  <h2>Мои печати</h2>
+  <form id="f">
+    <label for="n">Имя</label>
+    <input id="n" autocomplete="given-name" placeholder="Как в записи" required>
+    <label for="p">Телефон</label>
+    <input id="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required>
+    <button class="btn main" type="submit">Показать мои печати</button>
+  </form>
+  <div class="result" id="res">
+    <div class="big" id="bigline"><span id="have">0</span> <small>из 12 печатей</small></div>
+    <div class="hint" id="hint"></div>
+    <a class="btn main" href="https://n1954574.yclients.com/company/1721762/record-type?o=" target="_blank">Записаться</a>
+    <button class="btn ghost" id="again" type="button">Проверить другой номер</button>
+  </div>
+  <div class="stamp-upd"><span class="dot"></span><span><span id="upd">Печати обновляются дважды в день — в 11:00 и 21:00.</span> Сегодняшний визит появится при следующем обновлении. Если здесь меньше, чем на бумажной карточке, считается карточка.</span></div>
+</section>
+
+<section class="card">
+  <h2>Как получить печати</h2>
+  <table>
+    <tr><td>Посещение массажа или СПА-программы</td><td>2</td></tr>
+    <tr><td>Покупка массажного абонемента на 4 сеанса</td><td>4</td></tr>
+    <tr><td>Покупка массажного абонемента на 8 сеансов</td><td>8</td></tr>
+    <tr><td>Покупка подарочного сертификата (за каждые 2 000 ₽ номинала)</td><td>1</td></tr>
+    <tr><td>Первый визит друга по вашей рекомендации</td><td>3</td></tr>
+    <tr><td>Покупка абонемента в солярий «Комфорт» / «Регулярный уход»</td><td>2 / 3</td></tr>
+    <tr><td>Посещение солярия (за каждый третий загар)</td><td>1</td></tr>
+    <tr><td>Сторис с отметкой студии (один раз)</td><td>1</td></tr>
+  </table>
+  <button class="btn ghost" id="share" type="button">Позвать подругу (+3 печати)</button>
+</section>
+
+<section class="card">
+  <h2>Призы</h2>
+  <div class="sub">От партнёров</div>
+  <ul class="pr">
+    <li>Сертификаты в рестораны Мурино</li>
+    <li>Сертификат в студию растяжки</li>
+    <li>Подарочный бокс с диффузором для дома</li>
+    <li>Сертификат на груминг</li>
+    <li>Полёт в аэротрубе</li>
+    <li>Аренда падел-корта</li>
+  </ul>
+  <div class="sub">От sênse</div>
+  <ul class="pr">
+    <li><b>Главный приз:</b> парный массаж 60 минут</li>
+    <li>СПА-программа «Тепло Таиланда»</li>
+    <li>Массаж 90 минут</li>
+    <li>Массаж 60 минут — 2 приза</li>
+    <li>СПА-программа для лица «Сияние»</li>
+    <li>Лифтинг-массаж лица</li>
+    <li>Массаж по зонам — 2 приза</li>
+    <li>Подарочный сертификат на 3 000 ₽ — 2 приза</li>
+    <li>Абонемент в солярий «Комфорт», 10 загаров</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Правила</h2>
+  <ol class="rules">
+    <li>Карточку берите у администратора на ресепшене.</li>
+    <li>Печати ставим с 21 декабря по 25 января.</li>
+    <li>Собрали 12 печатей — карточка участвует в розыгрыше, берите новую. Каждая полная карточка — ещё один шанс.</li>
+    <li>Розыгрыш — 26 января в прямом эфире в нашем Telegram-канале.</li>
+  </ol>
+</section>
+
+<footer>
+  sênse · Мурино, Ручьёвский пр., 20<br>
+  <a href="tel:+79111382610">+7 (911) 138-26-10</a> · <a href="https://sensespa.ru">sensespa.ru</a>
+</footer>
+</div>
+
+<script>
+// гирлянда: 2 нити по 6 шаров
+const g=document.getElementById('garland'),NS='http://www.w3.org/2000/svg';
+function el(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e}
+const rows=[{y:22,sag:18},{y:108,sag:18}],xs=[38,103,168,232,297,362];let n=0;
+rows.forEach(r=>{
+  g.appendChild(el('path',{d:`M6 ${r.y} Q200 ${r.y+r.sag*2} 394 ${r.y}`,fill:'none',stroke:'#B38348','stroke-width':1.2}));
+  xs.forEach(x=>{
+    const t=(x-6)/388, y=(1-t)*(1-t)*r.y+2*(1-t)*t*(r.y+r.sag*2)+t*t*r.y;
+    const grp=el('g',{class:'ball'}); grp.dataset.i=n++;
+    grp.appendChild(el('ellipse',{cx:x-5,cy:y-3,rx:5,ry:3,transform:`rotate(-25 ${x-5} ${y-3})`,fill:'none',stroke:'#B38348','stroke-width':1.3}));
+    grp.appendChild(el('ellipse',{cx:x+5,cy:y-3,rx:5,ry:3,transform:`rotate(25 ${x+5} ${y-3})`,fill:'none',stroke:'#B38348','stroke-width':1.3}));
+    grp.appendChild(el('circle',{cx:x,cy:y,r:1.8,fill:'#B38348'}));
+    grp.appendChild(el('line',{x1:x,y1:y,x2:x,y2:y+8,stroke:'#B38348','stroke-width':1.3}));
+    grp.appendChild(el('circle',{class:'b',cx:x,cy:y+33,r:25}));
+    const st=el('text',{class:'st',x:x,y:y+41,'text-anchor':'middle','font-size':24,fill:'#F3EEE6'});st.textContent='✿';grp.appendChild(st);
+    g.appendChild(grp);
+  });
+});
+// дни до розыгрыша
+document.getElementById('days').textContent=Math.max(0,Math.ceil((new Date('2027-01-26T12:00:00+03:00')-new Date())/864e5));
+const balls=[...g.querySelectorAll('.ball')];
+function light(k){balls.forEach(b=>b.classList.remove('on'));balls.slice(0,k).forEach((b,i)=>setTimeout(()=>b.classList.add('on'),250+i*180))}
+function plural(n,a,b,c){n=Math.abs(n)%100;const m=n%10;if(n>10&&n<20)return c;if(m>1&&m<5)return b;if(m==1)return a;return c}
+const MONTHS=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+let DATA=null;
+fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{DATA=d;
+  document.getElementById('cards').textContent=d.cards||0;
+  if(d.updated){const t=new Date(d.updated);document.getElementById('upd').textContent='Обновлено '+t.getDate()+' '+MONTHS[t.getMonth()]+' в '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0')+'.';}
+}).catch(()=>{});
+// ключ: телефон (10 цифр) + имя, медленный хеш — по файлу нельзя перебрать номера
+function normPhone(v){let d=v.replace(/\D/g,'');if(d.length==11&&(d[0]=='7'||d[0]=='8'))d=d.slice(1);return d}
+function normName(v){return v.trim().toLowerCase().replace(/ё/g,'е').split(/\s+/)[0]||''}
+async function keyOf(phone,name){const enc=new TextEncoder();
+  const k=await crypto.subtle.importKey('raw',enc.encode(phone+'|'+name),'PBKDF2',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('sense-marafon-2026'),iterations:150000},k,256);
+  return [...new Uint8Array(bits)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const hint=document.getElementById('hint'),have=document.getElementById('have');
+function show(html,stamps,showBig){hint.innerHTML=html;document.getElementById('bigline').style.display=showBig?'':'none';have.textContent=stamps;
+  document.getElementById('f').style.display='none';document.getElementById('res').classList.add('show');light(stamps);g.scrollIntoView({behavior:'smooth',block:'center'})}
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();
+  const phone=normPhone(document.getElementById('p').value),name=normName(document.getElementById('n').value);
+  if(phone.length!=10||!name){alert('Проверьте имя и номер телефона');return}
+  const btn=e.target.querySelector('button');btn.textContent='Ищем ваши печати…';btn.disabled=true;
+  if(!DATA){try{DATA=await (await fetch('data.json?'+Date.now())).json()}catch(_){DATA={people:{}}}}
+  const rec=(DATA.people||{})[await keyOf(phone,name)];btn.textContent='Показать мои печати';btn.disabled=false;
+  if(!DATA.started){show('Марафон начинается <b>21 декабря</b>. Первые печати появятся здесь после первого визита.',0,false);return}
+  if(!rec){show('По этим данным печатей пока нет. Проверьте, что имя написано так же, как в записи, и номер тот же. Если вы были у нас сегодня — печати появятся после ближайшего обновления.',0,false);return}
+  const s=rec.s||0,c=rec.c||0,rem=12-s;let t='';
+  if(c>0)t+='Полных карточек в розыгрыше: <b>'+c+'</b> — это '+c+' '+plural(c,'шанс','шанса','шансов')+' на приз. ';
+  if(s==0&&c>0)t+='Начинайте новую карточку!';
+  else{const k=Math.floor(rem/2),r=rem%2;
+    t+='До розыгрыша '+(c>0?'со следующей карточкой ':'')+'осталось <b>'+rem+' '+plural(rem,'печать','печати','печатей')+'</b>. Например: ';
+    t+=(k>0?'<b>'+k+' '+plural(k,'визит','визита','визитов')+'</b> на массаж или СПА (+'+2*k+')':'')+(k>0&&r?' и ':'')+(r?'<b>3 загара</b> в солярии (+1)':'')+'.';}
+  show(t,s,true)};
+document.getElementById('again').onclick=()=>{document.getElementById('res').classList.remove('show');document.getElementById('f').style.display='';light(0)};
+document.getElementById('share').onclick=()=>{const u=location.href.split('?')[0];const t='Зимний марафон в sênse: собираешь печати за массаж и выигрываешь призы. Приходи по моей рекомендации — нам обеим печати!';if(navigator.share)navigator.share({text:t,url:u});else location.href='https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent(t)};
+</script>
+</body>
+</html>
