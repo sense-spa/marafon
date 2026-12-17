@@ -101,7 +101,7 @@ footer a{color:var(--gold-d)}
   <form id="f">
     <label for="p">Номер телефона, на который вы записываетесь</label>
     <input id="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 911 123-45-67" maxlength="16" required>
-    <p class="fmt">Например: +7 911 123-45-67</p>
+    <p class="fmt">Вводите цифры подряд, без пробелов и скобок: номер сам примет вид +7 911 123-45-67</p>
     <button class="btn main" type="submit">Показать мои печати</button>
   </form>
   <div class="result" id="res">
@@ -218,7 +218,7 @@ document.getElementById('f').onsubmit=async e=>{e.preventDefault();
   const btn=e.target.querySelector('button');btn.textContent='Ищем ваши печати…';btn.disabled=true;
   if(!DATA){try{DATA=await (await fetch('data.json?'+Date.now())).json()}catch(_){DATA={people:{}}}}
   const rec=(DATA.people||{})[await keyOf(phone)];btn.textContent='Показать мои печати';btn.disabled=false;
-  if(!DATA.started){show('Марафон начинается <b>21 декабря</b>. Первые печати появятся здесь после первого визита.',0,false);return}
+  if(!DATA.started&&!rec){show('Марафон начинается <b>21 декабря</b>. Первые печати появятся здесь после первого визита.',0,false);return}
   if(!rec){show('По этому номеру печатей пока нет. Проверьте, что это тот же номер, на который вы записываетесь. Если вы были у нас сегодня — печати появятся после ближайшего обновления.',0,false);return}
   const s=rec.s||0,c=rec.c||0,rem=12-s;let t='';
   if(c>0)t+='Полных карточек в розыгрыше: <b>'+c+'</b> — это '+c+' '+plural(c,'шанс','шанса','шансов')+' на приз. ';
